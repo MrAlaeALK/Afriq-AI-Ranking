@@ -1,0 +1,52 @@
+# ==========================================
+# 1. SECRETS & CONFIG (CRITICAL)
+# ==========================================
+.env
+
+# ==========================================
+# 2. DATA & PERSISTENCE
+# ==========================================
+# Prevents raw database files or uploads from being pushed to Git.
+# Even though we used named volumes, this is a safety net.
+postgres_data/
+backend_uploads/
+*/logs/
+*.log
+
+# ==========================================
+# 3. BUILD ARTIFACTS (SUBMODULE SAFETY)
+# ==========================================
+# In case you run build commands in the root, 
+# this prevents compiled code from being tracked.
+
+# Java (Spring)
+**/target/
+**/*.jar
+**/*.war
+
+# Python (FileReader)
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.venv/
+**/env/
+
+# ==========================================
+# 4. OS SPECIFIC FILES
+# ==========================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+
+# ==========================================
+# 5. IDE & EDITOR SETTINGS
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/

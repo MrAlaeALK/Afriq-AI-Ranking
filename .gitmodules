@@ -1,0 +1,6 @@
+[submodule "Afriq-AI-Ranking-BE"]
+	path = Afriq-AI-Ranking-BE
+	url = https://github.com/MrAlaeALK/Afriq-AI-Ranking-BE
+[submodule "Afriq-AI-Ranking-FileReader"]
+	path = Afriq-AI-Ranking-FileReader
+	url = https://github.com/MrAlaeALK/Afriq-AI-Ranking-FileReader

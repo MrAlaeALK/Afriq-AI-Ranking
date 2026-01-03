@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # PostgreSQL DB Service
+  postgres:
+    image: postgres:17-alpine
+    container_name: afriqai-ranking-postgres-db
+    restart: always
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - afriqai-ranking-network
+
+  # FileReader Service
+  filereader:
+    build:
+      context: ./Afriq-AI-Ranking-FileReader
+      dockerfile: Dockerfile
+    container_name: afriqai-ranking-filereader
+    restart: always
+    environment:
+      PORT: 8000
+    expose:
+      - "8000" # internal communication with backend
+    networks:
+      - afriqai-ranking-network
+
+  # Spring Backend api
+  backend:
+    build:
+      context: ./Afriq-AI-Ranking-BE
+      dockerfile: Dockerfile
+    container_name: afriqai-ranking-backend
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: ${DATABASE_URL}
+      SPRING_DATASOURCE_USERNAME: ${DATABASE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DATABASE_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_ACCESS_TOKEN_EXPIRATION: ${JWT_ACCESS_TOKEN_EXPIRATION}
+      JWT_REFRESH_TOKEN_EXPIRATION: ${JWT_REFRESH_TOKEN_EXPIRATION}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SUPER_ADMIN_FIRSTNAME: ${SUPER_ADMIN_FIRSTNAME}
+      SUPER_ADMIN_LASTNAME: ${SUPER_ADMIN_LASTNAME}
+      SUPER_ADMIN_USERNAME: ${SUPER_ADMIN_USERNAME}
+      SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD}
+      FRONTEND_URL: ${FRONTEND_URL}
+      FASTAPI_BASE_URL: http://filereader:8000
+      FILE_UPLOAD_DIR: /app/uploads
+      SERVER_PORT: 8080
+    ports:
+      - "Y:8080" # What is the port address to expose ? (to replace later)
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      - postgres
+      - filereader
+    networks:
+      - afriqai-ranking-network
+
+networks:
+  afriqai-ranking-network:
+
+volumes:
+  postgres_data:
+  backend_uploads:
